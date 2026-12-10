@@ -77,7 +77,8 @@ void setTemperature(HairDryer *d, Temperature t) {
             printf("Invalid temperature!\n");
             return;
     }
-}
+printf("Temperature setting updated successfully!\n"); 
+} 
 
 
 // Function to clean the filter of the hair dryer
@@ -91,7 +92,7 @@ void cleanFilter(HairDryer *d) {
         return;
     }
 
-    // Reset filter usage
+    // Reset the filter usage
     d->totalUse = 0;
 
     // Clear filter safety only
