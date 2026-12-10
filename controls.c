@@ -92,7 +92,7 @@ void cleanFilter(HairDryer *d) {
         return;
     }
 
-    // Reset filter usage
+    // Reset the filter usage
     d->totalUse = 0;
 
     // Clear filter safety only
