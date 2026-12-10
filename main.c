@@ -39,16 +39,6 @@ static void handlePowerOff(HairDryer *d, UsageRecord h[], int *count) {
     showHistory(h, *count);
 }
 
-// Helper to print readable temperature names 
-static const char* getTempName(Temperature t) {
-    switch (t) {
-        case TEMP_COOL: return "COOL";
-        case TEMP_WARM: return "WARM";
-        case TEMP_HOT:  return "HOT";
-        default:        return "UNKNOWN";
-    }
-}
-
 // Helper to print readable temperature names
 static const char* getTempName(Temperature t) {
     switch (t) {
@@ -57,18 +47,6 @@ static const char* getTempName(Temperature t) {
         case TEMP_HOT:  return "HOT";
         default:        return "UNKNOWN";
     }
-}
-
-// Helper to save a finished or stopped session to history once without exceeding MAX_HISTORY
-static void saveSessionToHistory(const HairDryer *d, UsageRecord h[], int *count) {
-    if (*count >= MAX_HISTORY || d->sessionTime <= 0) {
-        return;
-    }
-    h[*count].mode = d->mode;
-    h[*count].speed = d->speed;
-    h[*count].temp = d->temp;
-    h[*count].duration = d->sessionTime;
-    (*count)++;
 }
 
 void startBlowing(HairDryer *d) {
@@ -102,6 +80,18 @@ void startBlowing(HairDryer *d) {
     printf("Speed       : %d\n", d->speed);
     printf("Power       : %d W\n", d->powerWatt);
     printf("Time        : %d seconds\n", d->remainingTime);
+}
+
+// Helper to save a finished or stopped session to history once without exceeding MAX_HISTORY
+static void saveSessionToHistory(const HairDryer *d, UsageRecord h[], int *count) {
+    if (*count >= MAX_HISTORY || d->sessionTime <= 0) {
+        return;
+    }
+    h[*count].mode = d->mode;
+    h[*count].speed = d->speed;
+    h[*count].temp = d->temp;
+    h[*count].duration = d->sessionTime;
+    (*count)++;
 }
 
 void runOneSecond(HairDryer *d, UsageRecord h[], int *count) {
@@ -152,26 +142,6 @@ void runOneSecond(HairDryer *d, UsageRecord h[], int *count) {
         printf("\nFinished!\n");
         printf("Hair dryer returned to READY.\n");
     }
-}
-
-void stopBlowing(HairDryer *d, UsageRecord h[], int *count) {
-    // Only stop if currently blowing
-    if (d->mode != MODE_BLOWING) {
-        printf("Hair dryer is not currently blowing.\n");
-        return;
-    }
-
-    // Save actual duration used so far to history and return to READY
-    saveSessionToHistory(d, h, count);
-    d->mode = MODE_READY;
-    d->remainingTime = 0;
-
-    printf("\nHair dryer stopped!\n\n");
-    printf("Session Summary:\n");
-    printf("Temperature : %s\n", getTempName(d->temp));
-    printf("Speed       : %d\n", d->speed);
-    printf("Duration    : %d seconds\n\n", d->sessionTime);
-    printf("Status: READY\n");
 }
 
 int main(void) {
