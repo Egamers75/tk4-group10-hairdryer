@@ -144,6 +144,26 @@ void runOneSecond(HairDryer *d, UsageRecord h[], int *count) {
     }
 }
 
+void stopBlowing(HairDryer *d, UsageRecord h[], int *count) {
+    // Only stop if currently blowing
+    if (d->mode != MODE_BLOWING) {
+        printf("Hair dryer is not currently blowing.\n");
+        return;
+    }
+
+    // Save actual duration used so far to history and return to READY
+    saveSessionToHistory(d, h, count);
+    d->mode = MODE_READY;
+    d->remainingTime = 0;
+
+    printf("\nHair dryer stopped!\n\n");
+    printf("Session Summary:\n");
+    printf("Temperature : %s\n", getTempName(d->temp));
+    printf("Speed       : %d\n", d->speed);
+    printf("Duration    : %d seconds\n\n", d->sessionTime);
+    printf("Status: READY\n");
+}
+
 int main(void) {
     HairDryer dryer;
     dryer.mode = MODE_OFF;
